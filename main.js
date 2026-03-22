@@ -122,14 +122,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const processingSection = document.getElementById('payment-processing');
 
     const generateReceipt = () => {
+        if (cart.length === 0) return;
+
         const receiptItems = document.getElementById('receipt-items');
         const deliveryMethod = document.getElementById('delivery-method');
         const deliveryFee = parseInt(deliveryMethod.value) || 0;
+        
+        // Capture data BEFORE clearing cart
         const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-
-        receiptItems.innerHTML = cart.map(item => `
-            <p><span>${item.name} x ${item.quantity}</span> <span>Rs. ${(item.price * item.quantity).toLocaleString()}</span></p>
+        const receiptHtml = cart.map(item => `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem; font-size: 0.95rem;">
+                <span>${item.name} x ${item.quantity}</span>
+                <span>Rs. ${(item.price * item.quantity).toLocaleString()}</span>
+            </div>
         `).join('');
+
+        receiptItems.innerHTML = receiptHtml;
 
         const orderId = `#CE-${Math.floor(10000 + Math.random() * 90000)}`;
         document.getElementById('receipt-date').textContent = new Date().toLocaleDateString('en-GB');
@@ -146,17 +154,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 const element = document.querySelector('#receipt-modal .modal-content');
                 const safeId = orderId.replace('#', '');
                 const opt = {
-                    margin:       [10, 10],
+                    margin:       [15, 15],
                     filename:     `CakeElegance_Order_${safeId}.pdf`,
-                    image:        { type: 'jpeg', quality: 0.98 },
-                    html2canvas:  { scale: 2 },
+                    image:        { type: 'jpeg', quality: 1 },
+                    html2canvas:  { scale: 3, useCORS: true },
                     jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
                 };
                 html2pdf().set(opt).from(element).save();
             };
         }
 
+        // Clear cart AFTER building receipt
         cart = [];
+        localStorage.setItem('cakeCart', JSON.stringify(cart));
         updateCartUI();
     };
 
