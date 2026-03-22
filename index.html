@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakes of Elegance | Premium Artisanal Bakery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header">
+        <nav class="container">
+            <div class="logo">Cakes of Elegance</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li class="cart-li">
+                    <a href="#" id="cart-icon">
+                        <span class="icon">🛒</span>
+                        <span id="cart-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+            <div id="hamburger" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Selections</h3>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected via JS -->
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-options" style="padding: 1.5rem; border-top: 1px solid rgba(0,0,0,0.05);">
+            <div class="form-group">
+                <label style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Delivery Method</label>
+                <select id="delivery-method" class="quiz-opt" style="width: 100%; margin-top: 0.5rem; font-family: inherit;">
+                    <option value="0" data-name="Store Pickup">Store Pickup (Free)</option>
+                    <option value="350" data-name="Colombo">Colombo (Rs. 350)</option>
+                    <option value="500" data-name="Suburbs">Greater Colombo (Rs. 500)</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-top: 1rem;">
+                <label style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Payment Method</label>
+                <select id="payment-method-select" class="quiz-opt" style="width: 100%; margin-top: 0.5rem; font-family: inherit;">
+                    <option value="whatsapp">Order via WhatsApp (COD/Bank Transfer)</option>
+                    <option value="card">Pay via Credit/Debit Card</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Grand Total</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <button class="btn primary-btn checkout-btn" id="wa-checkout">Order via WhatsApp</button>
+            <button class="btn primary-btn checkout-btn" id="card-checkout" style="display:none;">Pay with Card</button>
+        </div>
+    </div>
+    <div id="cart-overlay"></div>
+
+    <a href="https://wa.me/94782586422" class="wa-float" target="_blank">
+        <span class="icon">💬</span>
+        <span class="text">Chat with Chef</span>
+    </a>
+
+    <main>
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <span class="subtitle">Artisanal & Handcrafted</span>
+                <h1>Elegance in Every Bite</h1>
+                <p>Welcome to where artistry meets flavor. Our custom-designed cakes are curated with the finest ingredients and boundless passion.</p>
+                <div class="hero-btns">
+                    <a href="#gallery" class="btn primary-btn">Explore Collection</a>
+                    <button id="start-quiz-btn" class="btn secondary-btn">Find Your Flavor</button>
+                </div>
+            </div>
+            <div class="scroll-down"></div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container grid-2">
+                <div class="about-text">
+                    <h2 class="section-title">A Legacy of Sweetness</h2>
+                    <p>Founded on the principles of traditional French pastry techniques and modern creative flair, Cakes of Elegance has been the center of life's most precious celebrations since 2012.</p>
+                    <p>We believe that a cake is not just dessert; it's a centerpiece of memories. Every rose is hand-sculpted, every ganache is tempered to perfection, and every layer is infused with love.</p>
+                </div>
+                <div class="about-image-wrapper">
+                    <img src="assets/cake-1.png" alt="Detail of a premium cake" class="about-img reveal">
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title text-center">Curated Collections</h2>
+                <div class="categories-grid">
+                    <div class="category-card reveal">
+                        <div class="category-icon">🎂</div>
+                        <h3>Wedding Luxe</h3>
+                        <p>Grand designs for your most unforgettable day.</p>
+                    </div>
+                    <div class="category-card reveal">
+                        <div class="category-icon">🧁</div>
+                        <h3>Signature Cupcakes</h3>
+                        <p>Bite-sized perfection in every flavor.</p>
+                    </div>
+                    <div class="category-card reveal">
+                        <div class="category-icon">🎁</div>
+                        <h3>Gift Boxes</h3>
+                        <p>Thoughtfully curated sets for any occasion.</p>
+                    </div>
+                    <div class="category-card reveal">
+                        <div class="category-icon">🌟</div>
+                        <h3>Custom Art</h3>
+                        <p>Bespoke creations limited only by imagination.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="section">
+            <div class="container">
+                <h2 class="section-title">The Artisanal Journey</h2>
+                <div class="process-steps">
+                    <div class="step reveal">
+                        <span class="step-num">01</span>
+                        <h3>Consultation</h3>
+                        <p>We meet to discuss your vision, flavors, and theme.</p>
+                    </div>
+                    <div class="step reveal">
+                        <span class="step-num">02</span>
+                        <h3>Design</h3>
+                        <p>Our artists sketch a unique concept tailored to you.</p>
+                    </div>
+                    <div class="step reveal">
+                        <span class="step-num">03</span>
+                        <h3>Baking</h3>
+                        <p>Using only organic and premium imported ingredients.</p>
+                    </div>
+                    <div class="step reveal">
+                        <span class="step-num">04</span>
+                        <h3>Artistry</h3>
+                        <p>Hand-painting and sculpting the final masterpiece.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ingredients" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title text-center">The Magic Behind the Taste</h2>
+                <div class="gallery-grid">
+                    <div class="ingredient-card reveal">
+                        <img src="assets/cake-1.png" alt="Belgian Chocolate">
+                        <h3>Belgian Cocoa</h3>
+                        <p>Sublime 70% dark chocolate sourced from the finest Belgian chocolatiers for a rich, velvety finish.</p>
+                    </div>
+                    <div class="ingredient-card reveal">
+                        <img src="assets/cake-2.png" alt="Ceylon Vanilla">
+                        <h3>Ceylon Vanilla</h3>
+                        <p>Hand-picked organic vanilla beans from local estates, providing an aromatic depth like no other.</p>
+                    </div>
+                    <div class="ingredient-card reveal">
+                        <img src="assets/hero_cake.png" alt="Pure Butter">
+                        <h3>Grass-Fed Butter</h3>
+                        <p>No compromises. We use only premium high-fat butter for that unparalleled moist texture.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section bg-mocha text-white">
+            <div class="container text-center">
+                <h2 class="section-title">Meet the Artisans</h2>
+                <div class="team-grid">
+                    <div class="team-member reveal">
+                        <div class="member-img">
+                            <img src="assets/hero_cake.png" alt="Head Chef">
+                        </div>
+                        <h3>Chef Amara</h3>
+                        <span>Master Pastry Artist</span>
+                    </div>
+                    <div class="team-member reveal">
+                        <div class="member-img">
+                            <img src="assets/cake-1.png" alt="Lead Designer">
+                        </div>
+                        <h3>Dinuka</h3>
+                        <span>Lead Floral Designer</span>
+                    </div>
+                </div>
+                <br><br>
+                <h2 class="section-title">Client Love</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial reveal">
+                        <p class="quote">"The wedding cake was a work of art. Not only beautiful but absolutely delicious. Everyone was asking where we got it!"</p>
+                        <span class="author">— Sarah & James</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title text-center">Our Signature Creations</h2>
+                <div class="gallery-controls text-center">
+                    <div class="filter-btns">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="wedding">Wedding</button>
+                        <button class="filter-btn" data-filter="birthday">Birthday</button>
+                        <button class="filter-btn" data-filter="specialty">Specialty</button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="gallery-search" placeholder="Search for your favorite cake...">
+                    </div>
+                </div>
+                <div class="gallery-grid" id="gallery-grid">
+                    <div class="gallery-item reveal wedding" data-id="1" data-name="Luxe Wedding Series" data-price="135000" data-desc="A grand 4-tier masterpiece adorned with 24k gold leaf and hand-sculpted silk roses. Perfect for regal celebrations.">
+                        <img src="assets/hero_cake.png" alt="Wedding Cake Signature">
+                        <div class="gallery-overlay">
+                            <h3>Luxe Wedding Series</h3>
+                            <span>Rs. 135,000</span>
+                            <div class="item-actions">
+                                <button class="view-item-btn">View Details</button>
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal birthday" data-id="2" data-name="Garden Solace" data-price="36000" data-desc="A light and airy lemon zest cake infused with lavender honey and topped with fresh seasonal wildflowers.">
+                        <img src="assets/cake-2.png" alt="Modern Floral Cake">
+                        <div class="gallery-overlay">
+                            <h3>Garden Solace</h3>
+                            <span>Rs. 36,000</span>
+                            <div class="item-actions">
+                                <button class="view-item-btn">View Details</button>
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal specialty" data-id="3" data-name="Velvet Midnight" data-price="25500" data-desc="Intense dark chocolate ganache layered between moist cocoa sponge, finished with a mirror glaze and fresh forest berries.">
+                        <img src="assets/cake-1.png" alt="Chocolate Ganache">
+                        <div class="gallery-overlay">
+                            <h3>Velvet Midnight</h3>
+                            <span>Rs. 25,500</span>
+                            <div class="item-actions">
+                                <button class="view-item-btn">View Details</button>
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal specialty" data-id="4" data-name="Artisan Minis" data-price="13500" data-desc="A flight of our signature flavors in miniature form. Ideal for tasting sessions or elegant dessert tables.">
+                        <img src="assets/cake-3.png" alt="Miniature Collection">
+                        <div class="gallery-overlay">
+                            <h3>Artisan Minis</h3>
+                            <span>Rs. 13,500</span>
+                            <div class="item-actions">
+                                <button class="view-item-btn">View Details</button>
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal wedding" data-id="5" data-name="Golden Vanilla" data-price="18500" data-desc="Luxe vanilla tiers with gold leaf accents and fresh floral decor.">
+                        <img src="assets/cake-4.png" alt="Golden Vanilla">
+                        <div class="gallery-overlay">
+                            <h3>Golden Vanilla</h3>
+                            <span>Rs. 18,500</span>
+                            <div class="item-actions">
+                                <button class="view-item-btn">View Details</button>
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal specialty" data-id="6" data-name="Signature Box" data-price="9500" data-desc="A collection of our finest 12 signature cupcakes, beautifully boxed.">
+                        <img src="assets/cake-5.png" alt="Signature Box">
+                        <div class="gallery-overlay">
+                            <h3>Signature Box</h3>
+                            <span>Rs. 9,500</span>
+                            <div class="item-actions">
+                                <button class="view-item-btn">View Details</button>
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <a href="#hero" id="back-to-top">↑</a>
+
+        <!-- Product Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-modal" class="close-btn">&times;</button>
+                <div class="modal-body">
+                    <div class="modal-img">
+                        <img id="modal-image" src="" alt="">
+                    </div>
+                    <div class="modal-info">
+                        <h2 id="modal-name">Cake Name</h2>
+                        <span id="modal-price" class="price">$0.00</span>
+                        <p id="modal-desc">Description goes here.</p>
+                        <div class="modal-options">
+                            <label>Choose Flavor</label>
+                            <select id="modal-flavor">
+                                <option>Sri Lankan Ribbon Cake</option>
+                                <option>Rich Chocolate Fudge</option>
+                                <option>Passion Fruit & Lemon</option>
+                                <option>Premium Red Velvet</option>
+                            </select>
+                        </div>
+                        <button id="modal-add-to-cart" class="btn primary-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="social" class="section">
+            <div class="container">
+                <h2 class="section-title text-center">Follow Our Journey</h2>
+                <p class="text-center" style="margin-bottom: 3rem;">@CakesOfElegance_LK</p>
+                <div class="social-grid">
+                    <div class="social-item reveal"><img src="assets/hero_cake.png" alt="Social Post 1"></div>
+                    <div class="social-item reveal"><img src="assets/cake-1.png" alt="Social Post 2"></div>
+                    <div class="social-item reveal"><img src="assets/cake-2.png" alt="Social Post 3"></div>
+                    <div class="social-item reveal"><img src="assets/hero_cake.png" alt="Social Post 4"></div>
+                    <div class="social-item reveal"><img src="assets/cake-1.png" alt="Social Post 5"></div>
+                    <div class="social-item reveal"><img src="assets/cake-2.png" alt="Social Post 6"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title text-center">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            <h3>Do you offer vegan or gluten-free options?</h3>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We have a dedicated range of artisanal vegan and gluten-free cakes. Please mention your dietary requirements when ordering.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            <h3>How far in advance should I book?</h3>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>For custom wedding cakes, we recommend at least 3-6 months. For standard celebration cakes, 1-2 weeks is usually sufficient.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <div class="faq-question">
+                            <h3>Do you provide delivery services?</h3>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We provide temperature-controlled delivery within Colombo and its suburbs. Delivery fees vary based on location.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="section">
+            <div class="container">
+                <div class="booking-card reveal">
+                    <div class="booking-text">
+                        <h2 class="section-title">Book a Consultation</h2>
+                        <p>Planning a wedding or a large event? Meet our head pastry chef for a private tasting and design session.</p>
+                        <ul class="booking-perks">
+                            <li>✓ Personalized Design Session</li>
+                            <li>✓ Flavor Tasting Flight</li>
+                            <li>✓ Budget Planning</li>
+                        </ul>
+                    </div>
+                    <form id="booking-form" class="booking-form">
+                        <div class="form-group">
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Preferred Time</option>
+                                <option>10:00 AM</option>
+                                <option>02:00 PM</option>
+                                <option>04:00 PM</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary-btn">Reserve Spot</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container contact-wrapper">
+                <div class="contact-info">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p>Have a special event coming up? Let's create something extraordinary together.</p>
+                    <div class="info-item">
+                        <strong>Find Us</strong>
+                        <p>No. 42, Horton Place,<br>Colombo 07, Sri Lanka</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>Contact</strong>
+                        <p>+94 77 123 4567<br>orders@cakeelegance.lk</p>
+                    </div>
+                </div>
+                <form id="order-form" class="order-form reveal">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="" disabled selected>Event Type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Tell us about your dream cake..." rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn submit-btn">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">Cakes of Elegance</div>
+                    <p>Crafting moments of sweetness and elegance since 2012.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Visit Us</h4>
+                    <p>No. 42, Horton Place<br>Colombo 07, Sri Lanka</p>
+                    <p>Tue - Sun: 9am - 7pm<br>Mon: Closed</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email">
+                        <button type="submit" class="btn primary-btn btn-sm">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p>&copy; 2026 Cakes of Elegance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Flavor Quiz Modal -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content quiz-content text-center">
+            <button id="close-quiz" class="close-btn">&times;</button>
+            <div id="quiz-step-1">
+                <h2>Your Perfect Match</h2>
+                <p>Answer 3 quick questions to find your dream flavor!</p>
+                <br>
+                <p>1. How do you like your chocolate?</p>
+                <div class="quiz-options">
+                    <button class="btn quiz-opt" data-score="rich">Dark & Intense</button>
+                    <button class="btn quiz-opt" data-score="light">Sweet & Milky</button>
+                </div>
+            </div>
+            <div id="quiz-result" style="display:none;">
+                <h2>We Recommend...</h2>
+                <h3 id="recommendation-text" style="color: var(--secondary); margin: 2rem 0;">Velvet Midnight</h3>
+                <p>Based on your taste, this is the perfect cake for you!</p>
+                <button class="btn primary-btn" id="quiz-add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Payment Modal -->
+    <div id="card-modal" class="modal">
+        <div class="modal-content quiz-content">
+            <button id="close-card-modal" class="close-btn">&times;</button>
+            <h2 class="text-center">Safe Payment</h2>
+            <div class="card-display" style="margin: 2rem 0; background: linear-gradient(135deg, #2C1810, #8E354A); padding: 2rem; border-radius: 15px; color: #fff; position: relative;">
+                <div style="font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 2rem;">**** **** **** ****</div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.8;">
+                    <span>CARD HOLDER</span>
+                    <span>EXPIRES</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span id="card-holder-display">YOUR NAME</span>
+                    <span>MM/YY</span>
+                </div>
+                <div style="position: absolute; top: 20px; right: 20px; font-weight: bold; font-style: italic;">VISA</div>
+            </div>
+            <form id="card-form">
+                <div class="form-group"><input type="text" placeholder="Card Number" maxlength="16" required></div>
+                <div class="grid-2" style="margin: 1rem 0;">
+                    <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    <input type="password" placeholder="CVV" maxlength="3" required>
+                </div>
+                <div class="form-group"><input type="text" id="card-holder-input" placeholder="Card Holder Name" required></div>
+                <button type="submit" class="btn primary-btn" style="width: 100%;">Pay Securely</button>
+            </form>
+            <div id="payment-processing" style="display:none; margin-top: 2rem;" class="text-center">
+                <div class="spinner" style="border: 4px solid rgba(0,0,0,0.1); border-left-color: var(--secondary); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p>Securing your transaction...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px; padding: 4rem; background: #fff;">
+            <div class="text-center">
+                <h1 style="font-family: 'Playfair Display'; margin-bottom: 0.5rem;">Cakes of Elegance</h1>
+                <p style="font-size: 0.8rem; letter-spacing: 1px; color: #666;">OFFICIAL RECEIPT</p>
+                <div style="border-top: 1px dashed #ccc; border-bottom: 1px dashed #ccc; padding: 1rem 0; margin: 2rem 0;">
+                    <p>Order ID: <span id="receipt-id">#CE-12345</span></p>
+                    <p>Date: <span id="receipt-date">22 March 2026</span></p>
+                </div>
+            </div>
+            <div id="receipt-items" style="margin-bottom: 2rem;">
+                <!-- Items injected -->
+            </div>
+            <div style="border-top: 1px solid #eee; padding-top: 1rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Delivery</span>
+                    <span id="receipt-delivery">Rs. 350</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-top: 1rem;">
+                    <span>Total Paid</span>
+                    <span id="receipt-total">Rs. 0</span>
+                </div>
+            </div>
+            <br>
+            <p class="text-center" style="font-size: 0.8rem; color: #888;">Thank you for choosing Elegance. <br>Your cake will be ready for your moment.</p>
+            <br>
+            <div class="grid-2" style="gap: 1rem;">
+                <button id="download-receipt-btn" class="btn secondary-btn" style="width: 100%;">Download PDF</button>
+                <button id="close-receipt" class="btn primary-btn" style="width: 100%;">Close & Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
